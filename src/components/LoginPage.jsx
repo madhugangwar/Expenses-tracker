@@ -32,12 +32,42 @@ function LoginPage({ onLogin }) {
       setError('');
       alert('Account created successfully! Please login.');
       setIsSignup(false);
+
+      fetch("https://reqres.in/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: "eve.holt@reqres.in",
+          password: "pistol"
+        })
+      })
+        .then(res => res.json())
+        .then(data => {
+          console.log("API Signup Response:", data);
+        })
+        .catch(err => console.error(err));
+
     } else {
       const users = JSON.parse(localStorage.getItem('users') || '[]');
       const user = users.find(user => user.username === username && user.password === password);
       
       if (user) {
         localStorage.setItem('currentUser', username);
+
+        fetch("https://reqres.in/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: "eve.holt@reqres.in",
+            password: "cityslicka"
+          })
+        })
+          .then(res => res.json())
+          .then(data => {
+            console.log("API Login Response:", data);
+          })
+          .catch(err => console.error(err));
+
         onLogin();
       } else {
         setError('Invalid username or password');

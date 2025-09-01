@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function CurrencySelector({ currentCurrency, onSave, onClose }) {
   const [selectedCurrency, setSelectedCurrency] = useState(currentCurrency);
+  const [rates, setRates] = useState({});
 
   const currencies = [
     { code: 'USD', name: 'US Dollar', symbol: '$', flag: '🇺🇸' },
@@ -11,9 +12,17 @@ function CurrencySelector({ currentCurrency, onSave, onClose }) {
     { code: 'JPY', name: 'Japanese Yen', symbol: '¥', flag: '🇯🇵' }
   ];
 
+  useEffect(() => {
+    if (!selectedCurrency) return;
+    fetch(`https://api.exchangerate.host/latest?base=${selectedCurrency}`)
+      .then(res => res.json())
+      .then(data => setRates(data.rates))
+      .catch(err => console.error(err));
+  }, [selectedCurrency]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave(selectedCurrency);
+    onSave(selectedCurrency, rates);
     onClose();
   };
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import IncomeForm from './IncomeForm';
 import ExpenseForm from './ExpenseForm';
 import Summary from './Summary';
@@ -35,7 +36,6 @@ function Dashboard({ onLogout }) {
       setCurrency(savedCurrency);
     }
 
-    // Simulate loading for smooth animation
     setTimeout(() => setIsLoading(false), 500);
   }, [currentUser]);
 
@@ -103,16 +103,16 @@ function Dashboard({ onLogout }) {
   const savings = income - totalExpenses;
   const expenseLimit = 70000;
 
-  if (isLoading) {
-    return (
-      <div className="dashboard loading-state">
-        <div className="loading-spinner">
-          <div className="spinner"></div>
-          <p>Loading your financial data...</p>
-        </div>
-      </div>
-    );
-  }
+  // if (isLoading) {
+  //   return (
+  //     <div className="dashboard loading-state">
+  //       <div className="loading-spinner">
+  //         <div className="spinner"></div>
+  //         <p>Loading your financial data...</p>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="dashboard fade-in">
@@ -130,6 +130,9 @@ function Dashboard({ onLogout }) {
             <div className="user-avatar">{currentUser.charAt(0).toUpperCase()}</div>
             <span className="user-name">Welcome, {currentUser}</span>
           </div>
+          <Link to="/news" className="btn btn-primary" style={{ marginRight: "10px" }}>
+            📰 News
+          </Link>
           <button onClick={onLogout} className="btn btn-secondary logout-btn">
             Logout
           </button>
